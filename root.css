@@ -1,0 +1,247 @@
+:root{
+    /*Colores principales*/
+    --col-fondo-primario:rgb(10, 10, 10);
+    --col-fondo-secundario:rgb(57, 52, 65);
+    --col-tarjeta-primario:rgb(66, 60, 139);
+    --col-tarjeta-secundario:rgb(93, 92, 114);
+    --col-font:rgb(240, 248, 248);
+    --col-outline:rgb(177, 156, 255) solid 2px;
+    --col-btn-normal:rgb(122, 184, 255);
+    /*Sombras*/
+    --col-boxshadow:rgba(64, 67, 243, 0.986);
+
+    /*Valores primarios*/
+    --boxshadow-sm:0px 0px 5px var(--col-boxshadow);
+    --boxshadow-md:0px 0px 20px var(--col-boxshadow);
+    --boxshadow-lg:0px 0px 40px var(--col-boxshadow);
+    --border-radius-max:20px;
+    --border-radius-min:8px;
+    --margin-normal:20px;
+    --spacing-sm:1.5rem;
+    --spacing-md:2.5rem;
+    --spacing-lg:4.5rem;
+
+    /* fuentes*/
+    --font-russo:"Russo One", sans-serif;
+    --font-inter:"Inter", sans-serif;
+    --font-georama:"Georama", sans-serif;
+    --font-principal: var(--font-inter);
+    --font-secundaria: var(--font-georama);
+    --font-titulo: var(--font-russo);
+    }
+html{
+    font-size: 10px;
+}
+/* Main body*/
+
+body{
+    background: linear-gradient(35deg,var(--col-fondo-primario),var(--col-fondo-secundario),var(--col-fondo-primario));
+    height: 100%;
+    margin: 3rem;
+}
+
+/* main */
+.border1{
+    margin-top: 2rem;
+    border: none;
+    height: 0.2rem;
+    width: 75%;
+    background: linear-gradient(90deg,transparent,rgb(169, 160, 255),transparent);
+    box-shadow: 0px 0px 15px black;
+}
+.principal{
+    display: flex;
+    justify-content: center;
+}
+.principal div{ /* cajas general*/
+    margin: 2rem;
+    border-radius: var(--border-radius-min);
+    background: linear-gradient(30deg, var(--col-tarjeta-primario), var(--col-tarjeta-secundario));
+    outline: var(--col-outline);
+    margin-top: 2rem;
+    padding: 1rem;
+    box-shadow: var(--boxshadow-md);
+}
+
+/* Formulario */
+.containerForm{
+    width: 25%;
+}
+    .formulario{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: var(--col-font);
+    }
+        .titleForm1{
+            font-family: var(--font-principal);
+            font-size: var(--spacing-md);
+            text-shadow: 0px 1px 10px black;
+            margin-left: 1rem;
+            background: linear-gradient(90deg, rgb(113, 117, 173),transparent);
+            padding: 1rem;
+        }
+        .formulario label, input, select{
+            font-family: var(--font-secundaria);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            margin-top: .2rem;
+            margin-left: 2rem;
+            margin-right: 2rem;
+            border-radius: var(--border-radius-min);
+        }
+        .formulario input, select{
+            padding:.5rem;
+            transition:.1s ease-out;
+        }
+        .formulario input:hover, select:hover{
+            background-color: rgb(192, 212, 206);
+            outline: 2px white solid;
+            transform: translateX(.3rem);
+        }
+/* Checkbox y botones */
+            .input[type="checkbox"] {
+            display: none;
+            }
+            /* Style for the custom checkbox */
+            .custom-checkbox {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #8e87f5;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            }
+            /* Style for the custom checkmark */
+            .custom-checkbox::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background-color: #c2c2f0;
+            border-radius: 2px;
+            opacity: 0;
+            }
+            /* Show the checkmark when checkbox is checked */
+            .input[type="checkbox"]:checked + .custom-checkbox::after {
+            opacity: 1;
+        }
+/*Boton General*/
+.btnbox{
+    display: flex;
+    justify-content: space-around;
+    padding: 5rem;
+}
+.btnbox button{
+    width: 15rem;
+    height: 5rem;
+    border-radius: var(--border-radius-min);
+    box-decoration-break: none;
+    font-family: var(--font-titulo);
+    font-size: 2.1rem;
+    transition: .1s;
+}
+/*Boton guardar*/
+.savebtn{
+    color: green;
+    background-color: greenyellow;
+    outline: 2px rgb(47, 255, 92) solid;
+}
+.savebtn:hover{
+    color: rgb(86, 84, 233);
+    background-color: aqua;
+    outline: 2px white solid;
+    transform: scale(105%);
+    cursor: pointer;
+}
+/*boton borrar*/
+.delbtn{
+    color: rgb(138, 7, 7);
+    background-color: rgb(248, 83, 83);
+    outline: 2px red solid;
+}
+.delbtn:hover{
+    color: rgb(241, 234, 234);
+    background-color: rgb(247, 8, 0);
+    outline: 2px solid white;
+    transform: scale(105%);
+}
+/* Registro */
+.ContainerData{
+    width: 65%;
+    display: flex;
+    align-items: center ;
+    flex-direction: column;
+    top:0;
+}
+.ContainerData h1{
+    background: linear-gradient(90deg, transparent,rgba(186, 169, 245, 0.342),transparent);
+    font-family: var(--font-secundaria);
+    color: var(--col-font);
+    text-shadow: 0px 0px 15px black;
+    height: 4rem;
+    font-size: 3rem;
+}
+table{
+    display: flex;
+    padding: 2rem;
+    justify-content: center;
+    flex-direction: column;
+    border-collapse: collapse;
+    font-size: 2rem;
+    font-family: var(--font-secundaria);
+    border-radius: var(--border-radius-min);
+}
+th{
+    background-color: var(--col-btn-normal);
+    padding: 1rem;
+}
+td{
+    padding: 1rem;
+    color: var(--col-font);
+}
+tbody tr:nth-child(even){
+    background-color: rgb(46, 102, 155);
+}
+tbody tr:hover{
+    background:rgba(255,255,255,.18);
+}
+td:last-child{
+    text-align: right;
+
+}
+
+/*footer*/
+.footer{
+    display: flex;
+    background: rgb(35, 37, 51);
+    font-family: var(--font-titulo);
+    color: #bababe;
+    justify-content: center;
+    font-size: 2rem;
+    border-radius: var(--border-radius-min);
+
+}
+@media (max-width:768px){
+    .containerForm{
+        min-width: 24rem;
+    }
+    .formulario{
+        min-width: 21rem;
+    }
+    .btnbox{
+        display: flex;
+        flex-direction: column;
+    }
+    .ContainerData{
+        min-width:65%;
+        overflow: hidden;
+        overflow-x: scroll;
+    }
+    
+
+}

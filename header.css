@@ -1,0 +1,35 @@
+/* HEADER */
+
+header{
+    position: sticky;
+    top: .4rem;
+    display: flex;
+    justify-content: center;
+    background: var(--col-tarjeta-secundario);
+    border-radius: var(--border-radius-max);
+    outline: var(--col-outline);
+    box-shadow: var(--boxshadow-md);
+    transition: .2s ease-in-out;
+}
+header:hover{
+    box-shadow: var(--boxshadow-lg);
+}
+
+/*Titulo del header*/
+
+.header h1{
+    color: var(--col-font);
+    font-family: var(--font-titulo);
+    font-size: 3rem;
+    -webkit-text-stroke:1px rgb(128, 126, 126);
+    text-shadow: 0px 0px 20px rgba(255, 255, 255, 0.521);
+    transition: .2s ease-in-out;
+}
+.header h1:hover{
+    transform: scale(105%);
+    cursor: default;
+}
+.header1{
+        position: sticky;
+    top: 0;
+}
