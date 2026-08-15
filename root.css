@@ -1,14 +1,14 @@
 :root{
     /*Colores principales*/
-    --col-fondo-primario:rgb(10, 10, 10);
-    --col-fondo-secundario:rgb(57, 52, 65);
-    --col-tarjeta-primario:rgb(66, 60, 139);
-    --col-tarjeta-secundario:rgb(93, 92, 114);
+    --col-fondo-primario:rgb(202, 204, 209);
+    --col-fondo-secundario:rgb(152, 149, 156);
+    --col-tarjeta-primario:rgb(126, 125, 133);
+    --col-tarjeta-secundario:rgb(48, 48, 50);
     --col-font:rgb(240, 248, 248);
-    --col-outline:rgb(177, 156, 255) solid 2px;
+    --col-outline:rgb(0, 0, 0) solid 2px;
     --col-btn-normal:rgb(122, 184, 255);
     /*Sombras*/
-    --col-boxshadow:rgba(64, 67, 243, 0.986);
+    --col-boxshadow:rgba(45, 45, 53, 0.986);
 
     /*Valores primarios*/
     --boxshadow-sm:0px 0px 5px var(--col-boxshadow);
@@ -46,7 +46,7 @@ body{
     border: none;
     height: 0.2rem;
     width: 75%;
-    background: linear-gradient(90deg,transparent,rgb(169, 160, 255),transparent);
+    background: linear-gradient(90deg,transparent,hhrgb(241, 241, 242),transparent);
     box-shadow: 0px 0px 15px black;
 }
 .principal{
@@ -172,9 +172,8 @@ body{
 }
 /* Registro */
 .ContainerData{
-    width: 65%;
     display: flex;
-    align-items: center ;
+    align-items: stretch;
     flex-direction: column;
     top:0;
 }
@@ -185,12 +184,10 @@ body{
     text-shadow: 0px 0px 15px black;
     height: 4rem;
     font-size: 3rem;
+    align-self: center;
 }
 table{
-    display: flex;
-    padding: 2rem;
-    justify-content: center;
-    flex-direction: column;
+    width: 100%;
     border-collapse: collapse;
     font-size: 2rem;
     font-family: var(--font-secundaria);
@@ -204,16 +201,16 @@ td{
     padding: 1rem;
     color: var(--col-font);
 }
+tr{
+    text-align: left;
+}
 tbody tr:nth-child(even){
     background-color: rgb(46, 102, 155);
 }
 tbody tr:hover{
     background:rgba(255,255,255,.18);
 }
-td:last-child{
-    text-align: right;
 
-}
 
 /*footer*/
 .footer{
@@ -227,20 +224,29 @@ td:last-child{
 
 }
 @media (max-width:768px){
-    .containerForm{
-        min-width: 24rem;
+    .header{
+        max-width: 85%;
     }
-    .formulario{
-        min-width: 21rem;
-    }
-    .btnbox{
-        display: flex;
+    .principal{
+        overflow-x: scroll;
         flex-direction: column;
+        display: flex;
+        margin: 0%;
+    }
+    .containerForm{
+        min-width: 85%;
+
     }
     .ContainerData{
-        min-width:65%;
-        overflow: hidden;
+        min-width:85%;
+        align-self: self-start;
+        border-collapse: collapse;
+        overscroll-behavior-x: contain;
         overflow-x: scroll;
+    }
+    table{
+        width: max-content;
+        border-collapse: collapse;
     }
     
 

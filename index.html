@@ -6,9 +6,6 @@
     <title>Dashborad</title>
     <link rel="stylesheet" href="root.css">
     <link rel="stylesheet" href="header.css">
-    <link rel="stylesheet" href="mainBody.css">
-    <link rel="stylesheet" href="formulario.css">
-    <link rel="stylesheet" href="Registro.css">
 
 <!-- fuentes, simbolos importados  -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,20 +33,21 @@
 
         <div class="containerForm">
 
-            <form action="GetData" class="formulario" id="0001">
+            <form action="" class="formulario" id="01">
                 
                 <h2 class="titleForm1">Formulario de datos</h2>
-                <label for="Nombre">Nombre Completo</label>
-                <input type="text" id="name" placeholder="E.j. Brayan Myers" required>
 
-                <label for="Correo">Ingrese Correo</label>
-                <input type="email" id="mail" placeholder="Ejemplo320@gmail.com" required>
+                <label for="name">Nombre Completo</label>
+                <input required type="text" name="nombre" id="name" placeholder="E.j. Brayan Myers" autocomplete="name">
 
-                <label for="telefono">Ingrese telefono</label>
-                <input type="number" id="phone" placeholder="+57 310 321 1234" required>
+                <label for="mail">Ingrese Correo</label>
+                <input required name="email" id="mail" type="email" placeholder="Ejemplo320@gmail.com" autocomplete="email">
+
+                <label for="phone">Ingrese telefono</label>
+                <input required name="number" id="phone" type="tel" pattern="[0-9]{10}" placeholder="+57 310 321 1234" autocomplete="tel">
 
                 <label for="departamento">Departamento</label>
-                <select id="departamento" aria-placeholder="tonto" required>
+                <select name="departamento" id="departamento" aria-placeholder="tonto" required>
                     <option value="0" selected disabled>Seleccione una opcion</option>
                     <option value="1">Administracion</option>
                     <option value="2">Gestion recursos</option>
@@ -57,16 +55,25 @@
                 </select>
 
                 <label for="cargo">cargo</label>
-                <input type="text" placeholder="E.j, RRHH">
+                <input required name="cargo" type="text" placeholder="E.j, RRHH" id="cargo">
 
                 <label for="salario">Salario Mensual</label>
-                <input type="number" required placeholder="$3.299.999">
+                <input required name="salario" type="number" placeholder="$3.299.999" id="salario">
 
                 <!-- Seleccion jornada -->
 
-                <label for="person"><input type="radio" name="jornada">Presencial</label>
-                <label for="virt"><input type="radio" name="jornada">virtual</label>
-                <label for="hib"><input type="radio" name="jornada">hibrido</label>
+                <h2 class="titleForm1">Que horario desea?</h2>
+
+                <label for="presencial">Presencial
+                <input type="radio" name="jornada" id="presencial" value="Presencial">
+                </label>
+                <label for="virtual">Virtual
+                <input type="radio" name="jornada" id="virtual" value="Virtual">
+                </label>
+                <label for="hibrido">Híbrido
+                <input type="radio" name="jornada" id="hibrido" value="Hibrido">
+                </label>
+
 
                  <hr class="border1">
 
@@ -74,15 +81,19 @@
 
                 <h2 class="titleForm1">Como quiere recibir las notificaciones?</h2>
 
-                <label><input type="checkbox" class="input"><span class="custom-checkbox"></span> Email</label>
+                <label>
+                    <input id="cemail" name="email" type="checkbox" value="email" class="input"><span class="custom-checkbox" ></span> Email
+                </label>
 
-                <label><input type="checkbox" class="input"><span class="custom-checkbox"></span> SMS</label>
+                <label>
+                    <input id="cesms" name="sms" type="checkbox" value="sms" class="input"><span class="custom-checkbox"></span> SMS
+                </label>
 
                 <!-- Botones  -->
 
                 <div class="btnbox">
-                    <button class="savebtn" type="submit">Guardar</button>
-                    <button class="delbtn" type="reset" form="0001">Borrar</button>
+                    <button id="savebtn" class="savebtn" type="submit">Guardar</button>
+                    <button id="delbtn"class="delbtn" type="reset" form="01" >Borrar</button>
                 </div>
 
             </form>
@@ -90,11 +101,14 @@
         </div>
 
         <!-- Datos ingresados -->
+
          <div class="ContainerData">
             <h1 class="TitleData1">Empleados registrados</h1>
             <hr class="border1">
-
-            <table>
+            <br>
+            <br>
+            <!-- tabla de datos registrados -->
+            <table id="tabla1">
                 <thead>
                     <tr>
                         <th>Nombre</th>
@@ -103,52 +117,16 @@
                         <th>Salario</th>
                         <th>Correo</th>
                         <th>Numero</th>
+                        <th>notificacion</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>pepito</td>
-                        <td>Administracion</td>
-                        <td>Tesoreria</td>
-                        <td>3.200.000</td>
-                        <td>correo</td>
-                        <td>3203203409</td>
-                    </tr>
-                    <tr>
-                        <td>pepito</td>
-                        <td>Administracion</td>
-                        <td>Tesoreria</td>
-                        <td>3.200.000</td>
-                        <td>correo</td>
-                        <td>3203203409</td>
-                    </tr>
-                    <tr>
-                        <td>pepito</td>
-                        <td>Administracion</td>
-                        <td>Tesoreria</td>
-                        <td>3.200.000</td>
-                        <td>correo</td>
-                        <td>3203203409</td>
-                    </tr>
-                    <tr>
-                        <td>pepito</td>
-                        <td>Administracion</td>
-                        <td>Tesoreria</td>
-                        <td>3.200.000</td>
-                        <td>correo</td>
-                        <td>3203203409</td>
-                    </tr>
-                    <tr>
-                        <td>pepito</td>
-                        <td>Administracion</td>
-                        <td>Tesoreria</td>
-                        <td>3.200.000</td>
-                        <td>correo</td>
-                        <td>3203203409</td>
-                    </tr> <!-- repetidos porque me da pereza cambiarlos xd -->
+                <tbody id="table1">
+                    <!-- aqui van las filas (tr) y la celda (td) -->
                 </tbody>
             </table>
          </div>
+
+        <!-- fin del main -->
     </main>
     <!-- footer -->
     <footer>
@@ -156,5 +134,6 @@
             <p>MIT Licensed | Copito SAS® Copyright © Brayan and contributors</p>
         </div>
     </footer>
+    <script src="module.js"></script>
 </body>
 </html>
